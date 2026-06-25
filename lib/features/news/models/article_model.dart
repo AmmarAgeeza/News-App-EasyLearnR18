@@ -5,6 +5,7 @@ class ArticleModel {
   final String imageUrl;
   final String author;
   final String publishedAt;
+  final String url;
 
   ArticleModel({
     required this.title,
@@ -13,6 +14,7 @@ class ArticleModel {
     required this.imageUrl,
     required this.author,
     required this.publishedAt,
+    required this.url,
   });
 
   factory ArticleModel.fromJson(Map<String, dynamic> json) {
@@ -23,6 +25,7 @@ class ArticleModel {
       imageUrl: json['urlToImage'] ?? "no urlToImage",
       author: json['author'] ?? "no author",
       publishedAt: json['publishedAt'] ?? "no publishedAt",
+      url: json['url'] ?? "no url",
     );
   }
 }

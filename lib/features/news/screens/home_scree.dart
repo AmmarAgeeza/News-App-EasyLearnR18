@@ -25,11 +25,11 @@ class HomeScreen extends StatelessWidget {
         body: TabBarView(
           children: [
             //sports
-            NewsList(),
+            NewsList(category: "sports",),
             //science
-            NewsList(),
+            NewsList(category: "science",),
             //business
-            NewsList(),
+            NewsList(category: "business",),
           ],
         ),
       ),

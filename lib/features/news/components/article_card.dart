@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:news_app/features/news/models/article_model.dart';
 
@@ -6,6 +7,11 @@ class ArticleCard extends StatelessWidget {
   final ArticleModel model;
   @override
   Widget build(BuildContext context) {
+    final hasValidImage =
+        model.imageUrl.isNotEmpty &&
+        model.imageUrl != "No Image" &&
+        Uri.tryParse(model.imageUrl)?.hasAbsolutePath == true;
+
     return Card(
       shape: RoundedRectangleBorder(
         side: BorderSide(color: Color(0xff131629)),
@@ -17,7 +23,17 @@ class ArticleCard extends StatelessWidget {
           crossAxisAlignment: .start, //CrossAxisAlignment.start,
           children: [
             //image
-            Image.network(model.imageUrl),
+            hasValidImage
+                ? CachedNetworkImage(
+                    fit: BoxFit.cover,
+                    height: 250,
+                    width: double.infinity,
+                    imageUrl: model.imageUrl,
+                    placeholder: (context, url) =>
+                        Center(child: CircularProgressIndicator()),
+                    errorWidget: (context, url, error) => ErrorImageComponent(),
+                  )
+                : ErrorImageComponent(),
             //title
             Text(model.title),
             //desc
@@ -31,6 +47,20 @@ class ArticleCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class ErrorImageComponent extends StatelessWidget {
+  const ErrorImageComponent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      "assets/no_image.jpg",
+      height: 250,
+      width: double.infinity,
+      fit: BoxFit.cover,
     );
   }
 }
