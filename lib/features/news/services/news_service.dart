@@ -1,7 +1,4 @@
-import 'dart:developer';
-
 import 'package:dio/dio.dart';
-import 'package:news_app/features/news/models/article_model.dart';
 
 import '../models/news_response.dart';
 
@@ -24,6 +21,6 @@ class NewsService {
     Response response = await dio.get(url);
     // response [status code + body[data] ]
     // log(response.data.toString());
-   return NewsResponse.fromJson(response.data);
+    return NewsResponse.fromJson(response.data);
   }
 }
